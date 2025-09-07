@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-size: 20px;
+        }
+        #container{
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 50px;
+            background-image: linear-gradient(to right, #ff0000,#ffff00);
+            /* background-image: linear-gradient(to bottom right, #ff0000,#ffff00); */
+            /* background-image: linear-gradient(to top, #6367f8,#fa6c22) */
+        }
+        .btn-cont{
+            display: flex;
+            gap: 30px;
+        }
+        .btn{
+            width: 130px;
+            height: 40px;
+            /* padding: 0 20px; */
+            border-radius: 50px;
+            outline: none;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0px 7px 25px black;
+        }
+        #btn1{
+            background-color: #081c5e;
+            color: aliceblue;
+        }
+        #btn2{
+            background-color: rgb(46, 255, 185);
+        }
+        .copy-text{
+            width: 500px;
+            height: 100px;
+            padding: 20px;
+            /* border: 2px solid black; */
+            border-left: 5px solid white;
+            background-color: rgba(255, 255, 255, 0.185);
+            color: white;
+            font-family: monospace;
+            cursor: pointer;
+        }
+        p{
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            text-shadow: 0px 0px 20px white;
+        }
+        .arrows{
+            display: flex;
+            gap: 20px;
+            color: aliceblue;
+        }
+        .arrows p{
+            background-color: rgba(240, 248, 255, 0.32);
+            font-size: 30px;
+            font-weight: bolder;
+            width: 40px;
+            text-align: center;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.546);
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <div class="btn-cont">
+            <button class="btn" id="btn1">#ff0000</button>
+            <button class="btn" id="btn2">#ffff00</button>
+        </div>
+        <div class="arrows">
+            <p id="to-right">&rarr;</p>
+            <p id="to-left">&larr;</p>
+            <p id="to-top">&uarr;</p>
+            <p id="to-bottom">&darr;</p>
+            <p id="to-topleft">&nwarr;</p>
+            <p id="to-topright">&nearr;</p>
+            <p id="to-bottomright">&searr;</p>
+            <p id="to-bottomleft">&swarr;</p>
+        </div>
+        <p>Click to Copy on Clipboard</p>
+        <div class="copy-text">background-image: linear-gradient(to right, #ff0000,#ffff00)</div>
+    </div>
+
+    <script>
+        const btn1 = document.getElementById("btn1")
+        const btn2 = document.getElementById("btn2")
+        const container = document.getElementById("container")
+        const copyText = document.querySelector(".copy-text")
+        let rgb1 = "#ff0000", rgb2 = "#ffff00", toDirection = "right"
+
+        const toRight = document.getElementById("to-right")
+        const toLeft = document.getElementById("to-left")
+        const toTop = document.getElementById("to-top")
+        const toBottom = document.getElementById("to-bottom")
+        const toTopLeft = document.getElementById("to-topleft")
+        const toTopRight = document.getElementById("to-topright")
+        const toBottomRight = document.getElementById("to-bottomright")
+        const toBottomLeft = document.getElementById("to-bottomleft")
+
+        const hexCodeGenerator = ()=>{
+            let letters = '0123456789abcdef'
+            
+            let hexCode = "#"
+            for (let i = 0; i < 6; i++) {
+                let randomNum = Math.floor(Math.random()*16)
+                // console.log(randomNum);
+                // console.log(letters[randomNum]);
+                hexCode += letters[randomNum]
+            }
+            // console.log(hexCode);
+            return hexCode
+        }
+
+        btn1.addEventListener("click", ()=>{
+            rgb1 = hexCodeGenerator()
+            // console.log(rgb1);
+            btn1.innerHTML= rgb1
+            container.style.backgroundImage = `linear-gradient(to ${toDirection}, ${rgb1},${rgb2})`
+            copyText.innerHTML = `background-image: linear-gradient(to ${toDirection}, ${rgb1},${rgb2})`
+        })
+
+        btn2.addEventListener("click", ()=>{
+            rgb2 = hexCodeGenerator()
+            // console.log(rgb2);
+            btn2.innerHTML = rgb2
+            container.style.backgroundImage = `linear-gradient(to ${toDirection}, ${rgb1},${rgb2})`
+            copyText.innerHTML = `background-image: linear-gradient(to ${toDirection}, ${rgb1},${rgb2})`
+        })
+        
+        toRight.addEventListener("click",()=>{
+            toDirection = "right"
+            container.style.backgroundImage = `linear-gradient(to ${toDirection}, ${rgb1},${rgb2})`
+            copyText.innerHTML = `background-image: linear-gradient(to ${toDirection}, ${rgb1},${rgb2})`
+        })
+        toLeft.addEventListener("click",()=>{
+            toDirection = "left"
+            container.style.backgroundImage = `linear-gradient(to ${toDirection}, ${rgb1},${rgb2})`
+            copyText.innerHTML = `background-image: linear-gradient(to ${toDirection}, ${rgb1},${rgb2})`
+        })
+        toTop.addEventListener("click",()=>{
+            toDirection = "top"
+            container.style.backgroundImage = `linear-gradient(to ${toDirection}, ${rgb1},${rgb2})`
+            copyText.innerHTML = `background-image: linear-gradient(to ${toDirection}, ${rgb1},${rgb2})`
+        })
+        toBottom.addEventListener("click",()=>{
+            toDirection = "bottom"
+            container.style.backgroundImage = `linear-gradient(to ${toDirection}, ${rgb1},${rgb2})`
+            copyText.innerHTML = `background-image: linear-gradient(to ${toDirection}, ${rgb1},${rgb2})`
+        })
+        toTopLeft.addEventListener("click",()=>{
+            toDirection = "top left"
+            container.style.backgroundImage = `linear-gradient(to ${toDirection}, ${rgb1},${rgb2})`
+            copyText.innerHTML = `background-image: linear-gradient(to ${toDirection}, ${rgb1},${rgb2})`
+        })
+        toTopRight.addEventListener("click",()=>{
+            toDirection = "top right"
+            container.style.backgroundImage = `linear-gradient(to ${toDirection}, ${rgb1},${rgb2})`
+            copyText.innerHTML = `background-image: linear-gradient(to ${toDirection}, ${rgb1},${rgb2})`
+        })
+        toBottomRight.addEventListener("click",()=>{
+            toDirection = "bottom right"
+            container.style.backgroundImage = `linear-gradient(to ${toDirection}, ${rgb1},${rgb2})`
+            copyText.innerHTML = `background-image: linear-gradient(to ${toDirection}, ${rgb1},${rgb2})`
+        })
+        toBottomLeft.addEventListener("click",()=>{
+            toDirection = "bottom left"
+            container.style.backgroundImage = `linear-gradient(to ${toDirection}, ${rgb1},${rgb2})`
+            copyText.innerHTML = `background-image: linear-gradient(to ${toDirection}, ${rgb1},${rgb2})`
+        })
+
+        copyText.addEventListener("click", ()=>{
+            window.navigator.clipboard.writeText(copyText.textContent)
+            alert("Copied to Clipboard")
+        })
+        // background-image: linear-gradient(to right, #0a03b1,#b3666c)
+    </script>
+</body>
+</html>
